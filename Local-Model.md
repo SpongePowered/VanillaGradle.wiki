@@ -11,7 +11,7 @@ When the VanillaGradle plugin is applied, Minecraft is presented as a standard M
 **Version**: A specific release, or `latest.<status>`, where `<status>` is one of `release` or `snapshot`. Rich versions in any Gradle-supported format should be handleable as well.
  
 
-The `joined` artifact provides both `client` and `server` capabilities. This means that any dependency on a project 
+The `joined` artifact provides both `client` and `server` capabilities. This means that any dependency on a project that requests a `joined` distribution will mean the downstream project receives a `joined` distribution.
 
 
 
