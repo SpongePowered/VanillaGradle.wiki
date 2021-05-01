@@ -14,16 +14,27 @@ plugins {
 }
 
 minecraft {
+    version("1.16.5")
+    // or: injectedVersion("path to json file")
+    // or: latestRelease()
+    // or: latestSnapshot()
+
+    platform(org.spongepowered.gradle.vanilla.repository.MinecraftPlatform.JOINED)
+
     runs {
+        // VanillaGradle provides two presets, for a Minecraft client and server
+        // These settings gather information based on the Mojang launcher manifest
         client()
         server()
+
+        // A customized run configuration
+        server("integrationTestServer") {
+            mainClass("org.example.test.IntegrationTestMain")
+        }
     }
 
-    accessWidener("src/main/resources/myproject.accesswidener")
-}
-
-dependencies {
-    implementation("net.minecraft:joined:latest.release")
+     // optional
+    // accessWideners("src/main/resources/myproject.accesswidener")
 }
 ```
 
@@ -33,7 +44,7 @@ This prepares a workspace with Minecraft on the classpath, that will run a Vanil
 
 In Gradle 6.8+, repositories can be declared in the `settings.gradle`. To be compatible with this feature, VanillaGradle can be applied as a settings plugin, which will cause the necessary repositories to be exposed to every project.
 
-The plugin ID is the same, but no configuration is available within the settings file.
+The plugin ID is the same, but minimal configuration is available within the settings file.
 
 Simply:
 
