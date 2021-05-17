@@ -1,5 +1,9 @@
 **Applies to VanillaGradle 0.2 and up**
 
+These are some notes about the internals of VanillaGradle, to help in understanding how it works. They are subject to change at any time.
+
+---
+
 Because Minecraft is not published in a standard repository format, VanillaGradle has to populate its own metadata for Minecraft jars.
 
 When the VanillaGradle plugin is applied, Minecraft is presented as a standard Maven artifact.
