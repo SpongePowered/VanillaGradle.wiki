@@ -38,11 +38,15 @@ minecraft {
 }
 ```
 
-This prepares a workspace with Minecraft on the classpath, that will run a Vanilla client or server depending on the run configuration selected. For modding, customization will be needed depending on the project at hand.
+This prepares a workspace with Minecraft on the classpath, that will run a Vanilla client or server depending on the run configuration selected. For modding, customization will be needed depending on the project at hand. See [[DSL Reference]] for a complete listing of options available.
+
+# Multiproject builds
+
+Multiproject builds need some extra care because VanillaGradle's synthesized repository needs to be added to not just the producer project, but any consumer projects within the same build. The easiest way to do this is with central repository declaration. When that is not possible, the alternative is to add VanillaGradle as a plugin to every build that uses it.
 
 ## Using central repository declaration (Gradle 6.8+)
 
-In Gradle 6.8+, repositories can be declared in the `settings.gradle`. To be compatible with this feature, VanillaGradle can be applied as a settings plugin, which will cause the necessary repositories to be exposed to every project.
+In Gradle 6.8+, repositories can be declared in the `settings.gradle`. This is the preferred way to handle multi-project builds where possible. To be compatible with this feature, VanillaGradle can be applied as a settings plugin, which will cause the necessary repositories to be exposed to every project.
 
 The plugin ID is the same, but minimal configuration is available within the settings file.
 
