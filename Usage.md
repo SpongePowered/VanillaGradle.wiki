@@ -64,3 +64,12 @@ dependencyResolutionManagement {
 }
 ```
 }
+
+# Supported Gradle properties
+
+There are some aspects of VanillaGradle that can be configured through Gradle properties. These are not necessarily exposed in any other way, due to how they're referenced in the initialization cycle.
+
+These can be provided through any mechanism that Gradle supports to specify properties before the buildscript is evaluated, including the per-user `gradle.properties` file.
+
+- *(since 0.2.1)* `org.spongepowered.gradle.vanilla.sharedCacheRoot`: A path to the global shared cache directory, to use instead of its default location at `~/.gradle/caches/VanillaGradle/`
+- *(since 0.2.1)* `org.spongepowered.gradle.vanilla.projectCacheRoot`: A path to the project-specific cache directory, to use instead of its default location at `<rootProject>/.gradle/caches/VanillaGradle/`
