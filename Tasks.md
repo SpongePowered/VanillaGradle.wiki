@@ -6,6 +6,23 @@ Most tasks will be triggered automatically during IDE imports. The one exception
 
 Generate a decompiled sources variant of the active Minecraft version using ForgeFlower. This is not required for development, but is helpful to enable IDE inspections and provide a better viewing experience.
 
+The decompiler artifact used is determined by the contents of the `forgeFlower` configuration. VanillaGradle will insert a recent version of ForgeFlower by default, but this can be overridden to use another version, test local changes, or use an entirely different Forgeflower fork.
+
+For example, to use [Quiltflower](https://github.com/QuiltMC/quiltflower) (*supported since 0.2.1, and Quiltflower 1.7.1*), you would declare it as the one dependency in the configuration:
+
+```gradle
+repositories {
+  maven {
+    url = "https://maven.quiltmc.org/repository/release/"
+    name = "quilt"
+  }
+}
+
+dependencies {
+  forgeFlower("org.quiltmc:quiltflower:1.7.1")
+}
+```
+
 ### Properties
 
 For use in buildscripts:
