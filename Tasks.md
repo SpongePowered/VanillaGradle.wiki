@@ -11,15 +11,8 @@ The decompiler artifact used is determined by the contents of the `forgeFlower` 
 For example, to use [Quiltflower](https://github.com/QuiltMC/quiltflower) (*supported since 0.2.1, and Quiltflower 1.7.1*), you would declare it as the one dependency in the configuration:
 
 ```gradle
-repositories {
-  maven {
-    url = "https://maven.quiltmc.org/repository/release/"
-    name = "quilt"
-  }
-}
-
 dependencies {
-  forgeFlower("org.quiltmc:quiltflower:1.7.1")
+  forgeFlower("org.quiltmc:quiltflower:1.9.0")
 }
 ```
 
