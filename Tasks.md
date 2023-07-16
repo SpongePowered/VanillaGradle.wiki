@@ -4,17 +4,9 @@ Most tasks will be triggered automatically during IDE imports. The one exception
 
 ## `decompile`
 
-Generate a decompiled sources variant of the active Minecraft version using ForgeFlower. This is not required for development, but is helpful to enable IDE inspections and provide a better viewing experience.
+Generate a decompiled sources variant of the active Minecraft version using Vineflower (a Fernflower fork based on ForgeFlower but more actively maintained). This is not required for development, but is helpful to enable IDE inspections and provide a better viewing experience.
 
-The decompiler artifact used is determined by the contents of the `forgeFlower` configuration. VanillaGradle will insert a recent version of ForgeFlower by default, but this can be overridden to use another version, test local changes, or use an entirely different Forgeflower fork.
-
-For example, to use [Vineflower](https://github.com/Vineflower/vineflower) (*supported since VG 0.2.1*), you would declare it as the one dependency in the configuration:
-
-```gradle
-dependencies {
-  forgeFlower("org.vineflower:vineflower:1.9.1")
-}
-```
+The decompiler artifact used is determined by the contents of the `decompiler` configuration (*as of 0.2.1, previously `forgeFlower`*). VanillaGradle will insert a recent version of Vineflower by default, but this can be overridden to use another version, test local changes, or use an entirely different Fernflower fork.
 
 ### Properties
 
